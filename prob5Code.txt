@@ -1,0 +1,75 @@
+sequenceDiagram
+   actor Helper
+   actor Requestor
+   actor Moderator 
+   participant "1 Create Helper Profile"
+   participant "2 Set Availability Schedule"
+   participant "3 Receive Job Requests"
+   participant "4 Accept or Decline Jobs"
+   participant "6 Rate and Receive Reviews"
+   participant "7 Post A Help Request"
+   participant "8 View Helper Profiles"
+   participant "9 Chat With Helper"
+   participant "10 Confirm Job and Payment"
+   participant "11 Leave Feedback on Helper"
+   participant "12 Report Unsafe Behavior"
+   participant "13 Review Reported Users"
+   participant "15 Search by Skill or Distance"
+   participant "16 Notification System"
+   participant "17 Edit or Cancel Request"
+   participant "19 View Earnigns Summary"
+   participant "20 Privacy Control Settings"
+
+   Helper ->> "1 Create Helper Profile": Creates
+   Helper ->> "2 Set Availity Schedule": Sets
+   Helper ->> "3 Receive Job Requests": Receives
+   Helper ->> "4 Accept or Decline Jobs": Decides
+   Helper ->> "6 Rate and Receive Reviews": Receives
+   Requestor ->> "7 Post A Help Request": Posts Request
+   Requestor ->> "8 View Helper Profiles": Review Helpers
+   Helper ->> "9 Chat With Helper": Recieve Chats
+   Requestor ->> "9 Chat With Helper": Send Chats
+   Helper ->> "10 Confirm Job and Payment": Confirm
+   Requestor ->> "10 Confirm Job and Payment": Confirm
+   Requestor ->> "11 Leave Feedback on Helper": Send Feedback
+   Requestor ->> "12 Report Unsafe Behavior": Reports Helper
+   Moderator ->> "13 Review Reported Users": Review Reports
+   Requestor ->> "15 Search by Skill or Distance": Search for Help
+   Helper ->> "16 Notification System": Receives 
+   Requestor ->> "16 Notification System": Receives
+   Requestor ->> "17 Edit or Cancel Request": Changes Request
+   Helper ->> "19 View Earnings Summary": See Earnings
+   Helper ->> "20 Privacy Control Settings": Sets
+   Requestor ->> "20 Privacy Control Settings": Sets
+   
+   "2 Set Availity Schedule" ->> "1 Create Helper Profile": <<extend>>
+   "1 Create Helper Profile" ->> "20 Privacy Control Settings": <<include>>
+   
+   "16 Notification System" ->> "3 Receive Job Requests": <<extend>>
+   "3 Receive Job Requests" ->> "4 Accept or Decline Jobs": <<extend>>
+   "4 Accept or Decline Jobs" ->> "10 Confirm Job and Payment": <<include>>
+
+   "11 Leave Feedback on Helper" ->> "6 Rate and Receive Reviews": <<extend>>
+   "6 Rate and Receive Reviews" ->> "12 Report Unsafe Behavior": <<include>>
+
+   "7 Post A Help Request" ->> "15 Search by Skill or Distance": <<include>>
+   "7 Post A Help Request" ->> "12 Report Unsafe Behavior": <<include>>
+
+   "11 Leave Feedback on Helper" ->> "10 Confirm Job and Payment": <<extend>>
+   "19 View Earnings Summary" ->> "10 Confirm Job and Payment": <<extend>>
+
+   "13 Review Reported Users" ->> "12 Report Unsafe Behavior": <<extend>>
+   "12 Report Unsafe Behavior" ->> "6 Rate and Receive Reviews": <<includes>>
+
+   "8 View Helper Profiles" ->> "3 Receive Job Requests": <<extend>>
+   "3 Receive Job Requests" ->> "15 Search by Skill or Distance": <<include>>
+   "15 Search by Skill or Distance" ->> "10 Confirm Job and Payment": <<include>>
+
+   "17 Edit or Cancel Requests" ->> "9 Chat with Helper": <<include>>
+   "17 Edit or Cancel Requests" ->> "7 Post a Help Request": <<include>>
+
+   "8 View Helper Profiles" ->> "20 Privacy Control Settings": <<extend>>
+   "20 Privacy Control Settings" ->> "12 Report Unsafe Behavior": <<include>>
+   
+   
+  
